@@ -1,0 +1,97 @@
+:root {
+    --primary: #8B0000; 
+    --secondary: #FFD700; 
+    --bg-light: #FAFAFA;
+    --text-dark: #333333;
+}
+
+/* Smooth scrolling applied to the entire page */
+html { scroll-behavior: smooth; }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Poppins', sans-serif; background-color: var(--bg-light); color: var(--text-dark); }
+h1, h2, h3 { font-family: 'Merriweather', serif; }
+
+/* Navbar */
+nav { background-color: var(--primary); color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; flex-wrap: wrap; gap: 1rem; }
+nav h1 { font-size: 1.5rem; color: var(--secondary); }
+.nav-links { display: flex; gap: 1.5rem; list-style: none; align-items: center; }
+.nav-links a { color: white; text-decoration: none; font-weight: 300; transition: color 0.3s; }
+.nav-links a:hover { color: var(--secondary); }
+.nav-buttons { display: flex; gap: 10px; align-items: center; }
+.user-greeting { font-size: 0.9rem; margin-right: 15px; display: none; color: var(--secondary); font-weight: 600; }
+nav button { background-color: var(--secondary); color: var(--primary); border: none; padding: 0.5rem 1rem; border-radius: 4px; font-weight: 600; cursor: pointer; transition: background 0.3s; }
+nav button:hover { background-color: #fff; }
+
+/* Responsive Nav */
+@media (max-width: 768px) {
+    nav { flex-direction: column; text-align: center; }
+    .nav-links { flex-wrap: wrap; justify-content: center; }
+}
+
+/* Hero Section */
+.hero { height: 60vh; background: linear-gradient(rgba(139, 0, 0, 0.7), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1561359313-0639aad49ca6?auto=format&fit=crop&w=1920&q=80') center/cover; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: white; padding: 2rem; }
+.hero h2 { font-size: 3rem; margin-bottom: 1rem; color: var(--secondary); }
+.hero p { font-size: 1.2rem; max-width: 600px; }
+
+/* General Section Styles */
+.container { max-width: 1200px; margin: 0 auto; padding: 4rem 2rem; }
+.section-title { text-align: center; margin-bottom: 3rem; color: var(--primary); font-size: 2.5rem; }
+
+/* About Section */
+.about-content { max-width: 800px; margin: 0 auto; text-align: center; line-height: 1.8; font-size: 1.1rem; }
+.about-content p { margin-bottom: 1.5rem; }
+
+/* Gallery Section */
+.gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
+.gallery-grid img { width: 100%; height: 250px; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); transition: transform 0.3s; }
+.gallery-grid img:hover { transform: scale(1.03); }
+
+/* Contact Section */
+.contact-wrapper { display: flex; flex-wrap: wrap; gap: 3rem; justify-content: center; text-align: center; }
+.contact-info { flex: 1; min-width: 300px; max-width: 600px; }
+.contact-info h3 { color: var(--primary); margin-bottom: 1rem; }
+.contact-info p { margin-bottom: 0.8rem; line-height: 1.6; }
+
+/* Rooms Section */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+.card { background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: transform 0.3s; }
+.card:hover { transform: translateY(-5px); }
+.card img { width: 100%; height: 200px; object-fit: cover; }
+.card-content { padding: 1.5rem; }
+.card-content h3 { margin-bottom: 0.5rem; color: var(--primary); }
+.price { font-weight: 600; color: #555; margin-bottom: 1rem; }
+.btn-book { display: block; width: 100%; text-align: center; background-color: var(--primary); color: white; padding: 0.75rem; text-decoration: none; border-radius: 4px; border: none; cursor: pointer; transition: background 0.3s; font-size: 1rem; font-family: inherit;}
+.btn-book:hover { background-color: #600000; }
+
+/* Admin Section */
+#admin-view { display: none; }
+.admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+table { width: 100%; border-collapse: collapse; background: white; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-radius: 8px; overflow: hidden; }
+th, td { padding: 1rem; text-align: left; border-bottom: 1px solid #eee; }
+th { background-color: var(--primary); color: white; }
+
+/* Admin Action Buttons */
+.btn-bill { background-color: #17a2b8; color: white; border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer; font-size: 0.9rem; }
+.btn-bill:hover { background-color: #138496; }
+.btn-accept { background-color: #28a745; color: white; border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer; font-size: 0.9rem; margin-right: 5px; }
+.btn-accept:hover { background-color: #218838; }
+.btn-reject { background-color: #dc3545; color: white; border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer; font-size: 0.9rem; }
+.btn-reject:hover { background-color: #c82333; }
+
+/* Status Badges */
+.status-badge { padding: 0.3rem 0.6rem; border-radius: 4px; font-size: 0.85rem; font-weight: 600; }
+.status-pending { background-color: #ffeeba; color: #856404; }
+.status-accepted { background-color: #d4edda; color: #155724; }
+.status-rejected { background-color: #f8d7da; color: #721c24; }
+
+/* Modals */
+.modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); justify-content: center; align-items: center; z-index: 1000; }
+.modal { background: white; padding: 2rem; border-radius: 8px; width: 90%; max-width: 400px; box-shadow: 0 5px 20px rgba(0,0,0,0.2); position: relative; }
+.modal h3 { color: var(--primary); margin-bottom: 1.5rem; text-align: center; }
+.modal input { width: 100%; padding: 0.75rem; margin-bottom: 1rem; border: 1px solid #ccc; border-radius: 4px; font-family: inherit; }
+.modal-btn { width: 100%; background-color: var(--primary); color: white; padding: 0.75rem; border: none; border-radius: 4px; cursor: pointer; font-weight: 600; font-size: 1rem; }
+.modal-btn:hover { background-color: #600000; }
+.close-btn { position: absolute; top: 10px; right: 15px; font-size: 1.5rem; cursor: pointer; color: #888; border: none; background: none; }
+.close-btn:hover { color: var(--primary); }
+.error-msg { color: red; font-size: 0.85rem; margin-bottom: 1rem; text-align: center; display: none; }

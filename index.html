@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kashi Heritage Inn | Varanasi</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <h1>Kashi Heritage Inn</h1>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#rooms">Rooms</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-buttons">
+            <span id="user-greeting" class="user-greeting"></span>
+            <button id="admin-toggle-btn" onclick="handleAdminButtonClick()">Admin Login</button>
+        </div>
+    </nav>
+
+    <div id="public-view">
+        <header class="hero">
+            <h2>Experience the Soul of Kashi</h2>
+            <p>Situated near the sacred Dashashwamedh Ghat. Wake up to the divine sounds of temple bells and a breathtaking view of the holy Ganges.</p>
+        </header>
+
+        <section id="about" class="container">
+            <h2 class="section-title">About Our Heritage</h2>
+            <div class="about-content">
+                <p>Welcome to Kashi Heritage Inn, a sanctuary of peace located in the spiritual heart of Varanasi. Established in a beautifully restored traditional haveli, our inn offers a perfect blend of timeless Banarasi architecture and modern, luxurious comforts.</p>
+                <p>Just steps away from the sacred Ganges, we provide our guests with an immersive cultural experience. From waking up to the chants of morning Aarti to enjoying the serene views from our rooftop, every moment spent here connects you deeper with the spiritual essence of the oldest living city in the world.</p>
+            </div>
+        </section>
+
+        <main id="rooms" class="container" style="padding-top: 0;">
+            <h2 class="section-title">Our Sacred Stays</h2>
+            <div class="grid">
+                <div class="card">
+                    <img src="assest\img.jpg" alt="Ganges View Room">
+                    <div class="card-content">
+                        <h3>Ganges View Suite</h3>
+                        <p class="price">₹5,500 / night</p>
+                        <p style="margin-bottom: 1rem; font-size: 0.9rem;">Enjoy a panoramic view of the river and morning Aarti right from your balcony.</p>
+                        <button class="btn-book" onclick="initiateBooking('Ganges View Suite', 5500)">Book Now</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="assest\img3.webp" alt="Heritage Room">
+                    <div class="card-content">
+                        <h3>Heritage Deluxe</h3>
+                        <p class="price">₹3,500 / night</p>
+                        <p style="margin-bottom: 1rem; font-size: 0.9rem;">Traditional Banarasi architecture with modern amenities for a comfortable stay.</p>
+                        <button class="btn-book" onclick="initiateBooking('Heritage Deluxe', 3500)">Book Now</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="assest\img (2).jpg" alt="Standard Room">
+                    <div class="card-content">
+                        <h3>Pilgrim Standard</h3>
+                        <p class="price">₹2,000 / night</p>
+                        <p style="margin-bottom: 1rem; font-size: 0.9rem;">Cozy, clean, and peaceful rooms perfect for spiritual travelers and solo backpackers.</p>
+                        <button class="btn-book" onclick="initiateBooking('Pilgrim Standard', 2000)">Book Now</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <section id="gallery" class="container" style="padding-top: 0;">
+            <h2 class="section-title">Glimpses of Kashi</h2>
+            <div class="gallery-grid">
+                <img src="assest\img4.webp" alt="Varanasi Ghat">
+                <img src="assest\images5.jpg" alt="Ganga Aarti">
+                <img src="assest\img6.jpeg" alt="Temple Architecture">
+                <img src="assest\img7.webp" alt="Heritage Interior">
+            </div>
+        </section>
+
+        <section id="contact" class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h3>Reach Out to Us</h3>
+                    <p>Whether you need help with your booking or want to arrange a specialized temple tour, our staff is available 24/7 to assist you.</p>
+                    <br>
+                    <p><strong>📍 Address:</strong> Near Dashashwamedh Ghat, Varanasi, Uttar Pradesh 221001, India</p>
+                    <p><strong>📞 Phone:</strong> +91 98765 43210</p>
+                    <p><strong>✉️ Email:</strong> namaste@kashiheritage.com</p>
+                </div>
+            </div>
+        </section>
+        
+        <footer style="background-color: var(--primary); color: white; text-align: center; padding: 1.5rem; margin-top: 2rem;">
+            <p>&copy; 2026 Kashi Heritage Inn. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <div id="admin-view" class="container">
+        <div class="admin-header">
+            <h2 style="color: var(--primary);">Admin Dashboard - Bookings</h2>
+        </div>
+        
+        <div style="overflow-x:auto;">
+            <table id="bookings-table">
+                <thead>
+                    <tr>
+                        <th>Booking ID</th>
+                        <th>Guest Name</th>
+                        <th>Room Type</th>
+                        <th>Check-in</th>
+                        <th>Check-out</th>
+                        <th>Total (₹)</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="bookings-body">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="admin-modal" class="modal-overlay">
+        <div class="modal">
+            <button class="close-btn" onclick="closeModal('admin-modal')">&times;</button>
+            <h3>Admin Portal</h3>
+            <p id="admin-error" class="error-msg">Invalid Credentials</p>
+            <input type="text" id="admin-id" placeholder="Admin ID">
+            <input type="password" id="admin-pass" placeholder="Password">
+            <button class="modal-btn" onclick="verifyAdmin()">Login</button>
+        </div>
+    </div>
+
+    <div id="customer-modal" class="modal-overlay">
+        <div class="modal">
+            <button class="close-btn" onclick="closeModal('customer-modal')">&times;</button>
+            <h3>Guest Login</h3>
+            <p style="font-size: 0.85rem; text-align: center; margin-bottom: 15px; color: #666;">Please login to continue booking.</p>
+            <input type="text" id="cust-name" placeholder="Full Name">
+            <input type="password" id="cust-pass" placeholder="Password">
+            <button class="modal-btn" onclick="loginCustomer()">Login & Continue</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
